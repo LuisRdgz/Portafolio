@@ -1,0 +1,226 @@
+:root {
+    --black: #000000;
+    --gray-dark: #111111;
+    --gray-light: #888888;
+    --accent: #0070f3; /* Azul Vercel */
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--black);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+/* Navbar Estilo Minimal */
+nav {
+    position: fixed;
+    top: 0; width: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 1.2rem 24px;
+}
+
+nav ul { display: flex; list-style: none; gap: 2rem; }
+nav a { text-decoration: none; color: var(--gray-light); transition: 0.3s; font-size: 0.9rem; }
+nav a:hover { color: white; }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.badge {
+    background: rgba(0, 112, 243, 0.1);
+    color: var(--accent);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid var(--accent);
+}
+
+h1 { font-size: 4rem; font-weight: 800; letter-spacing: -2px; margin: 20px 0; }
+.gradient-text {
+    background: linear-gradient(90deg, #007cf0, #00dfd8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle { color: var(--gray-light); font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; }
+
+/* Tarjetas de Proyecto (Estilo Abhishek) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: var(--gray-dark);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary { background: white; color: black; }
+.primary:hover { background: #ccc; }
+
+.secondary { border: 1px solid var(--border); color: white; margin-left: 10px; }
+.secondary:hover { background: var(--border); }
+
+/* Estado inicial de los elementos que se van a revelar */
+.reveal-init {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estado cuando el elemento entra en pantalla */
+.reveal-init.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Pequeño ajuste para que los proyectos cargados por JS tengan un ligero retraso secuencial */
+#github-projects .project-card:nth-child(1) { transition-delay: 0.1s; }
+#github-projects .project-card:nth-child(2) { transition-delay: 0.2s; }
+#github-projects .project-card:nth-child(3) { transition-delay: 0.3s; }
+
+/* Estilos Acerca de Mí */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--gray-light);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.stat-card {
+    background: var(--gray-dark);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* Estilos Sección CV / Timeline */
+.cv-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.cv-item {
+    position: relative;
+    padding-left: 30px;
+    border-left: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.cv-dot {
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.cv-item span {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Botón de CV con efecto de brillo */
+.cv-download {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(rgba(0,112,243,0.05), transparent);
+    border-radius: 16px;
+    border: 1px dashed var(--border);
+}
+
+.btn-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 14px 28px;
+    background: white;
+    color: black;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cv:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.5rem; }
+}
